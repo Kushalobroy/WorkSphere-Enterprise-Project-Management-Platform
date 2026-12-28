@@ -6,13 +6,27 @@ import {
   Routes,
 } from "react-router-dom";
 
+// Layout
 import MainLayout from "./layouts/MainLayout";
+
+// Pages
 import Dashboard from "./pages/Dashboard";
 
+// Authentication
+import { AuthProvider } from "./features/auth/context/AuthContext";
+import Login from "./features/auth/pages/Login";
+import Register from "./features/auth/pages/Register";
+import ForgotPassword from "./features/auth/pages/ForgotPassword";
+
+// Protected Route
+import ProtectedRoute from "./routes/ProtectedRoute";
+
+// Coming Soon Component
 function ComingSoon({ title }: { title: string }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-10">
       <h1 className="text-2xl font-bold">{title}</h1>
+
       <p className="mt-2 text-slate-500">
         This module is under development.
       </p>
@@ -22,29 +36,78 @@ function ComingSoon({ title }: { title: string }) {
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<MainLayout />}>
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+
+          {/* Public Authentication Routes */}
+          <Route path="/login" element={<Login />} />
+
+          <Route path="/register" element={<Register />} />
+
           <Route
-            path="/"
-            element={<Navigate to="/dashboard" replace />}
+            path="/forgot-password"
+            element={<ForgotPassword />}
           />
 
-          <Route path="/dashboard" element={<Dashboard />} />
+          {/* Protected Application Routes */}
+          <Route element={<ProtectedRoute />}>
+            <Route element={<MainLayout />}>
 
-          <Route path="/projects" element={<ComingSoon title="Projects" />} />
-          <Route path="/tasks" element={<ComingSoon title="My Tasks" />} />
-          <Route path="/calendar" element={<ComingSoon title="Calendar" />} />
-          <Route path="/team" element={<ComingSoon title="Team" />} />
-          <Route path="/reports" element={<ComingSoon title="Reports" />} />
-        </Route>
+              {/* Default Route */}
+              <Route
+                path="/"
+                element={<Navigate to="/dashboard" replace />}
+              />
 
-        <Route
-          path="*"
-          element={<div className="p-10">404 - Page Not Found</div>}
-        />
-      </Routes>
-    </BrowserRouter>
+              {/* Dashboard */}
+              <Route
+                path="/dashboard"
+                element={<Dashboard />}
+              />
+
+              {/* Other Modules */}
+              <Route
+                path="/projects"
+                element={<ComingSoon title="Projects" />}
+              />
+
+              <Route
+                path="/tasks"
+                element={<ComingSoon title="My Tasks" />}
+              />
+
+              <Route
+                path="/calendar"
+                element={<ComingSoon title="Calendar" />}
+              />
+
+              <Route
+                path="/team"
+                element={<ComingSoon title="Team" />}
+              />
+
+              <Route
+                path="/reports"
+                element={<ComingSoon title="Reports" />}
+              />
+
+            </Route>
+          </Route>
+
+          {/* 404 Page */}
+          <Route
+            path="*"
+            element={
+              <div className="p-10">
+                404 - Page Not Found
+              </div>
+            }
+          />
+
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

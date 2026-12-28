@@ -52,7 +52,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   // Login
   const login = useCallback(
-    async (credentials: LoginCredentials) => {
+    async (credentials: LoginCredentials): Promise<void> => {
       await new Promise((resolve) => setTimeout(resolve, 500));
 
       if (
@@ -74,7 +74,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   // Registration - demo only
   const register = useCallback(
-    async (credentials: RegisterCredentials) => {
+    async (credentials: RegisterCredentials): Promise<void> => {
       await new Promise((resolve) => setTimeout(resolve, 500));
 
       const newUser: User = {
@@ -100,6 +100,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     setUser(null);
   }, []);
 
+  // Context value
   const value = useMemo(
     () => ({
       user,
