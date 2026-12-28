@@ -11,6 +11,9 @@ import MainLayout from "./layouts/MainLayout";
 
 // Pages
 import Dashboard from "./pages/Dashboard";
+import Projects from "./features/projects/pages/Projects";
+import ProjectDetails from "./features/projects/pages/ProjectDetails";
+import Tasks from "./features/tasks/pages/Tasks";
 
 // Authentication
 import { AuthProvider } from "./features/auth/context/AuthContext";
@@ -67,15 +70,10 @@ function App() {
               />
 
               {/* Other Modules */}
-              <Route
-                path="/projects"
-                element={<ComingSoon title="Projects" />}
-              />
+              <Route path="/projects" element={<Projects  />} />
+              <Route path="/projects/:projectId" element={<ProjectDetails />} />
 
-              <Route
-                path="/tasks"
-                element={<ComingSoon title="My Tasks" />}
-              />
+              <Route path="/tasks" element={<Tasks/>}/>
 
               <Route
                 path="/calendar"
