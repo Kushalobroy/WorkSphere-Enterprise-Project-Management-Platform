@@ -5,7 +5,7 @@ export const mockTasks: Task[] = [
   {
     id: "TSK-001",
     title: "Implement user authentication",
-    description: "Build login, registration and JWT authentication screens.",
+    description: "Build login, registration and authentication screens with proper validation and error handling.",
     status: "IN_PROGRESS",
     priority: "URGENT",
     projectId: "PRJ-001",
@@ -15,11 +15,33 @@ export const mockTasks: Task[] = [
     dueDate: "2027-01-05",
     createdAt: "2026-12-20",
     tags: ["Frontend", "Authentication"],
+    comments: [
+      {
+        id: "CMT-001",
+        author: "Rahul",
+        message: "Please ensure the login form handles validation errors.",
+        createdAt: "2026-12-22T10:30:00",
+      },
+    ],
+    activities: [
+      {
+        id: "ACT-001",
+        message: "Task created",
+        createdAt: "2026-12-20T09:00:00",
+        actor: "Kushal",
+      },
+      {
+        id: "ACT-002",
+        message: "Status changed to In Progress",
+        createdAt: "2026-12-21T11:00:00",
+        actor: "Kushal",
+      },
+    ],
   },
   {
     id: "TSK-002",
     title: "Design login and register pages",
-    description: "Create responsive login and registration page designs.",
+    description: "Create responsive login and registration page designs with a consistent visual language.",
     status: "TODO",
     priority: "HIGH",
     projectId: "PRJ-001",
@@ -29,11 +51,20 @@ export const mockTasks: Task[] = [
     dueDate: "2027-01-08",
     createdAt: "2026-12-21",
     tags: ["UI", "Design"],
+    comments: [],
+    activities: [
+      {
+        id: "ACT-003",
+        message: "Task created",
+        createdAt: "2026-12-21T09:00:00",
+        actor: "Kushal",
+      },
+    ],
   },
   {
     id: "TSK-003",
     title: "Develop product listing API",
-    description: "Implement product listing and pagination endpoints.",
+    description: "Implement product listing, pagination, sorting and filtering endpoints.",
     status: "IN_REVIEW",
     priority: "HIGH",
     projectId: "PRJ-001",
@@ -43,11 +74,20 @@ export const mockTasks: Task[] = [
     dueDate: "2027-01-10",
     createdAt: "2026-12-19",
     tags: ["Backend", "API"],
+    comments: [],
+    activities: [
+      {
+        id: "ACT-004",
+        message: "Task submitted for review",
+        createdAt: "2026-12-24T12:00:00",
+        actor: "Rahul",
+      },
+    ],
   },
   {
     id: "TSK-004",
     title: "Prepare database schema",
-    description: "Design the initial database schema and relationships.",
+    description: "Design the initial database schema, relationships and constraints.",
     status: "DONE",
     priority: "MEDIUM",
     projectId: "PRJ-002",
@@ -57,11 +97,20 @@ export const mockTasks: Task[] = [
     dueDate: "2026-12-25",
     createdAt: "2026-12-17",
     tags: ["Database", "MySQL"],
+    comments: [],
+    activities: [
+      {
+        id: "ACT-005",
+        message: "Task completed",
+        createdAt: "2026-12-25T16:00:00",
+        actor: "Kushal",
+      },
+    ],
   },
   {
     id: "TSK-005",
     title: "Create customer dashboard",
-    description: "Build dashboard widgets and customer overview.",
+    description: "Build dashboard widgets, customer overview and performance metrics.",
     status: "TODO",
     priority: "MEDIUM",
     projectId: "PRJ-002",
@@ -71,6 +120,8 @@ export const mockTasks: Task[] = [
     dueDate: "2027-01-15",
     createdAt: "2026-12-22",
     tags: ["Frontend"],
+    comments: [],
+    activities: [],
   },
   {
     id: "TSK-006",
@@ -85,6 +136,8 @@ export const mockTasks: Task[] = [
     dueDate: "2027-01-12",
     createdAt: "2026-12-23",
     tags: ["Review", "UI"],
+    comments: [],
+    activities: [],
   },
   {
     id: "TSK-007",
@@ -99,6 +152,8 @@ export const mockTasks: Task[] = [
     dueDate: "2027-01-18",
     createdAt: "2026-12-24",
     tags: ["Documentation"],
+    comments: [],
+    activities: [],
   },
   {
     id: "TSK-008",
@@ -113,5 +168,7 @@ export const mockTasks: Task[] = [
     dueDate: "2026-12-26",
     createdAt: "2026-12-18",
     tags: ["Testing", "Payments"],
+    comments: [],
+    activities: [],
   },
 ];

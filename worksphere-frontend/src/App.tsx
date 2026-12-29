@@ -14,6 +14,10 @@ import Dashboard from "./pages/Dashboard";
 import Projects from "./features/projects/pages/Projects";
 import ProjectDetails from "./features/projects/pages/ProjectDetails";
 import Tasks from "./features/tasks/pages/Tasks";
+import TaskDetails from "./features/tasks/pages/TaskDetails";
+import Calendar from "./features/calendar/pages/Calendar";
+import Team from "./features/team/pages/Team";
+import Notifications from "./features/notifications/pages/Notifications";
 
 // Authentication
 import { AuthProvider } from "./features/auth/context/AuthContext";
@@ -74,17 +78,12 @@ function App() {
               <Route path="/projects/:projectId" element={<ProjectDetails />} />
 
               <Route path="/tasks" element={<Tasks/>}/>
+              <Route path="/tasks/:taskId" element={<TaskDetails />} />
 
-              <Route
-                path="/calendar"
-                element={<ComingSoon title="Calendar" />}
-              />
+              <Route path="/calendar" element={<Calendar />} />
 
-              <Route
-                path="/team"
-                element={<ComingSoon title="Team" />}
-              />
-
+              <Route path="/team" element={<Team />} />
+              <Route path="/notifications" element={<Notifications />} />
               <Route
                 path="/reports"
                 element={<ComingSoon title="Reports" />}

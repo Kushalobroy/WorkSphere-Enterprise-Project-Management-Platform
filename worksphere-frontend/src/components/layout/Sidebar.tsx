@@ -10,6 +10,7 @@ import {
   Zap,
   ChevronDown,
   LogOut,
+  Bell,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
@@ -22,7 +23,9 @@ const navigation = [
   { name: "My Tasks", icon: CheckSquare, path: "/tasks" },
   { name: "Calendar", icon: CalendarDays, path: "/calendar" },
   { name: "Team", icon: Users, path: "/team" },
+  { name: "Notifications", path: "/notifications", icon: Bell },
   { name: "Reports", icon: BarChart3, path: "/reports" },
+  { name: "Settings", path: "/settings", icon: Settings },
 ];
 
 export default function Sidebar() {

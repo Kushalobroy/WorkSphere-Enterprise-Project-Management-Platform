@@ -11,12 +11,18 @@ import {
 import useTasks from "../hooks/useTasks";
 import TaskBoard from "../components/TaskBoard";
 import TaskFilters from "../components/TaskFilters";
+import TaskFormModal from "../components/TaskFormModal";
+import TaskDetailsPanel from "../components/TaskDetailsPanel";
+import DeleteTaskModal from "../components/DeleteTaskModal";
 
 import type {
   Task,
   TaskPriority,
   TaskStatus,
+  CreateTaskInput,
 } from "../types/task.types";
+
+import useAuth from "../../auth/hooks/useAuth";
 
 function StatCard({
   title,
@@ -35,33 +41,45 @@ function StatCard({
         <p className="text-sm text-slate-500">{title}</p>
         <Icon size={20} className={iconColor} />
       </div>
+
       <p className="mt-3 text-2xl font-bold text-slate-800">{value}</p>
     </div>
   );
 }
 
 export default function Tasks() {
+  const { user } = useAuth();
+
   const {
     tasks,
     isLoading,
+    createTask,
+    updateTask,
+    deleteTask,
     updateTaskStatus,
-  } = useTasks();
+    addComment,
+  } = useTasks(user?.name ?? "Kushal");
 
   const [search, setSearch] = useState("");
   const [priority, setPriority] = useState<TaskPriority | "ALL">("ALL");
   const [status, setStatus] = useState<TaskStatus | "ALL">("ALL");
 
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [initialStatus, setInitialStatus] = useState<TaskStatus>("TODO");
+
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
+  const [taskToDelete, setTaskToDelete] = useState<Task | null>(null);
 
   const filteredTasks = useMemo(() => {
-    return tasks.filter((task) => {
-      const searchText = search.toLowerCase();
+    const searchText = search.toLowerCase();
 
+    return tasks.filter((task) => {
       const matchesSearch =
         task.title.toLowerCase().includes(searchText) ||
         task.id.toLowerCase().includes(searchText) ||
         task.projectName.toLowerCase().includes(searchText) ||
-        task.assignee.toLowerCase().includes(searchText);
+        task.assignee.toLowerCase().includes(searchText) ||
+        task.tags.some((tag) => tag.toLowerCase().includes(searchText));
 
       const matchesPriority =
         priority === "ALL" || task.priority === priority;
@@ -73,33 +91,58 @@ export default function Tasks() {
     });
   }, [tasks, search, priority, status]);
 
-  const todoCount = tasks.filter((task) => task.status === "TODO").length;
+  const todoCount = tasks.filter(
+    (task) => task.status === "TODO"
+  ).length;
+
   const inProgressCount = tasks.filter(
     (task) => task.status === "IN_PROGRESS"
   ).length;
+
   const reviewCount = tasks.filter(
     (task) => task.status === "IN_REVIEW"
   ).length;
+
   const completedCount = tasks.filter(
     (task) => task.status === "DONE"
   ).length;
 
-  function handleAddTask(columnStatus: TaskStatus) {
-    // Task creation modal will be connected in the next UI step.
-    setSelectedTask({
-      id: "",
-      title: "",
-      description: "",
-      status: columnStatus,
-      priority: "MEDIUM",
-      projectId: "",
-      projectName: "",
-      assignee: "",
-      assigneeInitials: "",
-      dueDate: "",
-      createdAt: "",
-      tags: [],
-    });
+  function openCreateModal(columnStatus: TaskStatus = "TODO") {
+    setSelectedTask(null);
+    setInitialStatus(columnStatus);
+    setIsFormOpen(true);
+  }
+
+  function openEditModal(task: Task) {
+    setSelectedTask(task);
+    setIsFormOpen(true);
+  }
+
+  function closeFormModal() {
+    setIsFormOpen(false);
+    setSelectedTask(null);
+  }
+
+  function handleFormSubmit(data: CreateTaskInput) {
+    if (selectedTask) {
+      updateTask(selectedTask.id, data);
+    } else {
+      createTask(data);
+    }
+
+    closeFormModal();
+  }
+
+  function handleDelete() {
+    if (!taskToDelete) return;
+
+    deleteTask(taskToDelete.id);
+
+    if (selectedTask?.id === taskToDelete.id) {
+      setSelectedTask(null);
+    }
+
+    setTaskToDelete(null);
   }
 
   return (
@@ -116,7 +159,7 @@ export default function Tasks() {
 
         <button
           type="button"
-          onClick={() => handleAddTask("TODO")}
+          onClick={() => openCreateModal()}
           className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
         >
           <Plus size={18} />
@@ -131,24 +174,37 @@ export default function Tasks() {
           icon={ListTodo}
           iconColor="text-indigo-600"
         />
+
+        <StatCard
+          title="To Do"
+          value={todoCount}
+          icon={ListTodo}
+          iconColor="text-slate-500"
+        />
+
         <StatCard
           title="In Progress"
           value={inProgressCount}
           icon={Clock3}
           iconColor="text-blue-600"
         />
-        <StatCard
-          title="In Review"
-          value={reviewCount}
-          icon={Eye}
-          iconColor="text-amber-600"
-        />
+
         <StatCard
           title="Completed"
           value={completedCount}
           icon={CheckCircle2}
           iconColor="text-emerald-600"
         />
+      </div>
+
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <h2 className="text-lg font-bold text-slate-800">
+          Board Overview
+        </h2>
+        <p className="text-sm text-slate-500">
+          {filteredTasks.length} of {tasks.length} tasks
+          {reviewCount > 0 ? ` · ${reviewCount} awaiting review` : ""}
+        </p>
       </div>
 
       <TaskFilters
@@ -164,59 +220,56 @@ export default function Tasks() {
         <div className="rounded-xl bg-white p-10 text-center text-slate-500">
           Loading tasks...
         </div>
+      ) : filteredTasks.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center">
+          <ListTodo size={36} className="mx-auto text-slate-300" />
+          <h3 className="mt-4 font-semibold text-slate-800">
+            No tasks found
+          </h3>
+          <p className="mt-1 text-sm text-slate-500">
+            Try changing your filters or create a new task.
+          </p>
+          <button
+            type="button"
+            onClick={() => openCreateModal()}
+            className="mt-4 text-sm font-semibold text-indigo-600"
+          >
+            Create a task
+          </button>
+        </div>
       ) : (
         <TaskBoard
           tasks={filteredTasks}
           onTaskClick={setSelectedTask}
           onStatusChange={updateTaskStatus}
-          onAddTask={handleAddTask}
+          onAddTask={openCreateModal}
         />
       )}
 
-      {selectedTask && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4">
-          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-slate-800">
-                {selectedTask.id ? "Task Preview" : "Task creation"}
-              </h2>
-              <button
-                type="button"
-                onClick={() => setSelectedTask(null)}
-                className="text-sm text-slate-500 hover:text-slate-800"
-              >
-                Close
-              </button>
-            </div>
+      <TaskFormModal
+        isOpen={isFormOpen}
+        task={selectedTask}
+        initialStatus={initialStatus}
+        onClose={closeFormModal}
+        onSubmit={handleFormSubmit}
+      />
 
-            {selectedTask.id ? (
-              <div className="mt-5 space-y-3">
-                <p className="font-semibold text-slate-800">
-                  {selectedTask.title}
-                </p>
-                <p className="text-sm text-slate-500">
-                  {selectedTask.description}
-                </p>
-                <p className="text-sm text-slate-500">
-                  Project: {selectedTask.projectName}
-                </p>
-                <p className="text-sm text-slate-500">
-                  Assigned to: {selectedTask.assignee}
-                </p>
-                <p className="text-sm text-slate-500">
-                  Status: {selectedTask.status.replace("_", " ")}
-                </p>
-              </div>
-            ) : (
-              <p className="mt-5 text-sm text-slate-500">
-                The task creation form is the next part of this module.
-                Your selected column is{" "}
-                <strong>{selectedTask.status.replace("_", " ")}</strong>.
-              </p>
-            )}
-          </div>
-        </div>
+      {selectedTask && !isFormOpen && (
+        <TaskDetailsPanel
+          task={tasks.find((task) => task.id === selectedTask.id) ?? selectedTask}
+          currentUser={user?.name ?? "Kushal"}
+          onClose={() => setSelectedTask(null)}
+          onEdit={openEditModal}
+          onDelete={setTaskToDelete}
+          onAddComment={addComment}
+        />
       )}
+
+      <DeleteTaskModal
+        task={taskToDelete}
+        onClose={() => setTaskToDelete(null)}
+        onConfirm={handleDelete}
+      />
     </div>
   );
 }

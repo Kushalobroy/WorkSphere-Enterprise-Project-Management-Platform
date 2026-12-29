@@ -5,7 +5,25 @@ export type TaskStatus =
   | "IN_REVIEW"
   | "DONE";
 
-export type TaskPriority = "LOW" | "MEDIUM" | "HIGH" | "URGENT";
+export type TaskPriority =
+  | "LOW"
+  | "MEDIUM"
+  | "HIGH"
+  | "URGENT";
+
+export interface TaskComment {
+  id: string;
+  author: string;
+  message: string;
+  createdAt: string;
+}
+
+export interface TaskActivity {
+  id: string;
+  message: string;
+  createdAt: string;
+  actor: string;
+}
 
 export interface Task {
   id: string;
@@ -20,8 +38,13 @@ export interface Task {
   dueDate: string;
   createdAt: string;
   tags: string[];
+  comments: TaskComment[];
+  activities: TaskActivity[];
 }
 
-export type CreateTaskInput = Omit<Task, "id" | "createdAt">;
+export type CreateTaskInput = Omit<
+  Task,
+  "id" | "createdAt" | "comments" | "activities"
+>;
 
 export type UpdateTaskInput = Partial<CreateTaskInput>;
