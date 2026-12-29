@@ -84,10 +84,7 @@ function App() {
 
               <Route path="/team" element={<Team />} />
               <Route path="/notifications" element={<Notifications />} />
-              <Route
-                path="/reports"
-                element={<ComingSoon title="Reports" />}
-              />
+              <Route path="/reports" element={<ComingSoon title="Reports" />}/>
 
             </Route>
           </Route>
