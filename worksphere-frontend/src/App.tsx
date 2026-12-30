@@ -19,6 +19,8 @@ import Calendar from "./features/calendar/pages/Calendar";
 import Team from "./features/team/pages/Team";
 import Notifications from "./features/notifications/pages/Notifications";
 
+import Settings from "./features/settings/pages/Settings";
+
 // Authentication
 import { AuthProvider } from "./features/auth/context/AuthContext";
 import Login from "./features/auth/pages/Login";
@@ -27,19 +29,20 @@ import ForgotPassword from "./features/auth/pages/ForgotPassword";
 
 // Protected Route
 import ProtectedRoute from "./routes/ProtectedRoute";
+import Reports from "./features/reports/pages/Reports";
 
 // Coming Soon Component
-function ComingSoon({ title }: { title: string }) {
-  return (
-    <div className="rounded-xl border border-slate-200 bg-white p-10">
-      <h1 className="text-2xl font-bold">{title}</h1>
+// function ComingSoon({ title }: { title: string }) {
+//   return (
+//     <div className="rounded-xl border border-slate-200 bg-white p-10">
+//       <h1 className="text-2xl font-bold">{title}</h1>
 
-      <p className="mt-2 text-slate-500">
-        This module is under development.
-      </p>
-    </div>
-  );
-}
+//       <p className="mt-2 text-slate-500">
+//         This module is under development.
+//       </p>
+//     </div>
+//   );
+// }
 
 function App() {
   return (
@@ -52,26 +55,17 @@ function App() {
 
           <Route path="/register" element={<Register />} />
 
-          <Route
-            path="/forgot-password"
-            element={<ForgotPassword />}
-          />
+          <Route path="/forgot-password" element={<ForgotPassword />}/>
 
           {/* Protected Application Routes */}
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
 
               {/* Default Route */}
-              <Route
-                path="/"
-                element={<Navigate to="/dashboard" replace />}
-              />
+              <Route path="/" element={<Navigate to="/dashboard" replace />}/>
 
               {/* Dashboard */}
-              <Route
-                path="/dashboard"
-                element={<Dashboard />}
-              />
+              <Route path="/dashboard" element={<Dashboard />}/>
 
               {/* Other Modules */}
               <Route path="/projects" element={<Projects  />} />
@@ -84,8 +78,8 @@ function App() {
 
               <Route path="/team" element={<Team />} />
               <Route path="/notifications" element={<Notifications />} />
-              <Route path="/reports" element={<ComingSoon title="Reports" />}/>
-
+              <Route path="/reports" element={<Reports />} />
+              <Route path="/settings" element={<Settings />} />
             </Route>
           </Route>
 

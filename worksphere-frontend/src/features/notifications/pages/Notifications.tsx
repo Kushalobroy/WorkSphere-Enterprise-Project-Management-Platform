@@ -19,7 +19,7 @@ export default function Notifications() {
   const navigate = useNavigate();
 
   const {
-    notifications,
+    // notifications,
     filteredNotifications,
     preferences,
 
